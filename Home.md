@@ -69,3 +69,12 @@ let token = NSAttributedString(string: "...More", attributes: [NSFontAttributeNa
 NSForegroundColorAttributeName:UIColor.brownColor(), RLHighlightedAttributesDictionary: dict])
 customLabel.attributedTruncationToken = token
 ```
+##### Set image as truncation token
+
+The height of image size should be approximately equal to or less than the font height. Otherwise the image will not be rendered properly
+```
+let action = PatternTapResponder {(tappedString)-> (Void) in
+	print("You have tapped token image")
+}
+self.customLabel.setTruncationIndicatorImage(UIImage(named: "check")!, withSize: CGSize(width: 20.0, height: 20.0), andAction: action)
+```
